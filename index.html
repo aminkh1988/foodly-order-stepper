@@ -9,6 +9,18 @@
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet" />
   <style>
     body { font-family: 'Vazirmatn', sans-serif; }
+
+    @keyframes pop {
+      0%   { transform: scale(0.6); }
+      60%  { transform: scale(1.15); }
+      100% { transform: scale(1); }
+    }
+    .animate-pop { animation: pop 0.45s ease-out; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-pop, .animate-ping { animation: none; }
+      #progress { transition: none; }
+    }
   </style>
 </head>
 <body class="min-h-screen bg-orange-50 flex items-center justify-center p-4">
@@ -25,7 +37,7 @@
     <ol id="stepper" class="relative flex justify-between" aria-label="مراحل سفارش">
       <!-- progress track -->
       <div class="absolute top-5 right-5 left-5 h-1 bg-gray-200 rounded-full" aria-hidden="true">
-        <div id="progress" class="h-full bg-orange-500 rounded-full" style="width: 0%"></div>
+        <div id="progress" class="h-full bg-orange-500 rounded-full transition-all duration-700 ease-out" style="width: 0%"></div>
       </div>
 
       <li class="step relative z-10 flex flex-col items-center w-20 text-center" data-step="0">

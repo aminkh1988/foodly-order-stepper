@@ -23,6 +23,8 @@ const LABEL_STYLES = {
   upcoming: 'text-gray-400'
 };
 
+const PULSE_RING = '<span class="absolute inset-0 rounded-full bg-orange-400 opacity-60 animate-ping" aria-hidden="true"></span>';
+
 const CHECK_ICON = `
   <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
     <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
@@ -36,9 +38,15 @@ function render() {
 
     circle.className = `${CIRCLE_BASE} ${CIRCLE_STYLES[state]}`;
     label.className = `step-label mt-2 text-xs ${LABEL_STYLES[state]}`;
-    circle.innerHTML = state === 'done'
-      ? CHECK_ICON
-      : `<span class="step-number text-sm font-bold">${(index + 1).toLocaleString('fa-IR')}</span>`;
+    const number = `<span class="step-number relative text-sm font-bold">${(index + 1).toLocaleString('fa-IR')}</span>`;
+    if (state === 'done') {
+      circle.innerHTML = CHECK_ICON;
+    } else if (state === 'active') {
+      circle.innerHTML = PULSE_RING + number;
+      circle.classList.add('relative', 'animate-pop', 'ring-4', 'ring-orange-100');
+    } else {
+      circle.innerHTML = number;
+    }
 
     if (state === 'active') {
       step.setAttribute('aria-current', 'step');
