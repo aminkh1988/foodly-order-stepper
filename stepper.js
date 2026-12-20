@@ -8,6 +8,8 @@ const STATUS_MESSAGES = [
 const steps = document.querySelectorAll('.step');
 const progress = document.getElementById('progress');
 const statusText = document.getElementById('status-text');
+const nextBtn = document.getElementById('next-btn');
+const resetBtn = document.getElementById('reset-btn');
 
 let currentStep = 0;
 
@@ -41,6 +43,7 @@ function render() {
     const number = `<span class="step-number relative text-sm font-bold">${(index + 1).toLocaleString('fa-IR')}</span>`;
     if (state === 'done') {
       circle.innerHTML = CHECK_ICON;
+      circle.classList.add('animate-pop');
     } else if (state === 'active') {
       circle.innerHTML = PULSE_RING + number;
       circle.classList.add('relative', 'animate-pop', 'ring-4', 'ring-orange-100');
@@ -57,6 +60,22 @@ function render() {
 
   progress.style.width = `${(currentStep / (steps.length - 1)) * 100}%`;
   statusText.textContent = STATUS_MESSAGES[currentStep];
+
+  const isLast = currentStep === steps.length - 1;
+  nextBtn.disabled = isLast;
+  nextBtn.textContent = isLast ? 'سفارش تحویل شد' : 'مرحله‌ی بعد';
 }
+
+nextBtn.addEventListener('click', () => {
+  if (currentStep < steps.length - 1) {
+    currentStep += 1;
+    render();
+  }
+});
+
+resetBtn.addEventListener('click', () => {
+  currentStep = 0;
+  render();
+});
 
 render();

@@ -66,7 +66,18 @@
       </li>
     </ol>
 
-    <p id="status-text" class="mt-8 text-center text-sm text-gray-700">سفارش شما ثبت شد.</p>
+    <p id="status-text" class="mt-8 text-center text-sm text-gray-700" aria-live="polite">سفارش شما ثبت شد.</p>
+
+    <div class="mt-6 flex gap-3 justify-center">
+      <button id="next-btn" type="button"
+        class="px-6 py-2.5 rounded-xl bg-orange-500 text-white text-sm font-medium hover:bg-orange-600 active:scale-95 transition disabled:bg-gray-300 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-orange-300">
+        مرحله‌ی بعد
+      </button>
+      <button id="reset-btn" type="button"
+        class="px-4 py-2.5 rounded-xl border border-gray-300 text-gray-600 text-sm hover:bg-gray-50 transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gray-200">
+        شروع دوباره
+      </button>
+    </div>
   </article>
 
   <script src="stepper.js"></script>
