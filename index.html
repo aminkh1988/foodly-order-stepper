@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>فودلی | پیگیری سفارش</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Vazirmatn', sans-serif; }
+  </style>
+</head>
+<body class="min-h-screen bg-orange-50 flex items-center justify-center p-4">
+
+  <article class="w-full max-w-xl bg-white rounded-2xl shadow-lg p-6" aria-labelledby="order-title">
+    <header class="flex items-center justify-between mb-8">
+      <div>
+        <h1 id="order-title" class="text-lg font-bold text-gray-900">وضعیت سفارش</h1>
+        <p class="text-sm text-gray-500 mt-1">سفارش #۴۸۲۱۷ · رستوران برگرلند</p>
+      </div>
+      <span class="text-xs bg-orange-100 text-orange-700 px-3 py-1 rounded-full">زمان تقریبی: ۲۵ دقیقه</span>
+    </header>
+
+    <ol id="stepper" class="relative flex justify-between" aria-label="مراحل سفارش">
+      <!-- progress track -->
+      <div class="absolute top-5 right-5 left-5 h-1 bg-gray-200 rounded-full" aria-hidden="true">
+        <div id="progress" class="h-full bg-orange-500 rounded-full" style="width: 0%"></div>
+      </div>
+
+      <li class="step relative z-10 flex flex-col items-center w-20 text-center" data-step="0">
+        <span class="step-circle flex items-center justify-center w-10 h-10 rounded-full border-2">
+          <span class="step-number text-sm font-bold">۱</span>
+        </span>
+        <span class="step-label mt-2 text-xs">ثبت سفارش</span>
+      </li>
+      <li class="step relative z-10 flex flex-col items-center w-20 text-center" data-step="1">
+        <span class="step-circle flex items-center justify-center w-10 h-10 rounded-full border-2">
+          <span class="step-number text-sm font-bold">۲</span>
+        </span>
+        <span class="step-label mt-2 text-xs">در حال آماده‌سازی</span>
+      </li>
+      <li class="step relative z-10 flex flex-col items-center w-20 text-center" data-step="2">
+        <span class="step-circle flex items-center justify-center w-10 h-10 rounded-full border-2">
+          <span class="step-number text-sm font-bold">۳</span>
+        </span>
+        <span class="step-label mt-2 text-xs">در راه</span>
+      </li>
+      <li class="step relative z-10 flex flex-col items-center w-20 text-center" data-step="3">
+        <span class="step-circle flex items-center justify-center w-10 h-10 rounded-full border-2">
+          <span class="step-number text-sm font-bold">۴</span>
+        </span>
+        <span class="step-label mt-2 text-xs">تحویل داده شد</span>
+      </li>
+    </ol>
+
+    <p id="status-text" class="mt-8 text-center text-sm text-gray-700">سفارش شما ثبت شد.</p>
+  </article>
+
+  <script src="stepper.js"></script>
+</body>
+</html>
